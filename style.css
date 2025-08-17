@@ -1,0 +1,404 @@
+#ff136f
+#ff2c2c
+#ff6666
+*{
+    margin:0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+    text-transform: capitalize;
+    text-decoration: none;
+}
+
+
+
+header{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background:#ffff;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, .1);
+    padding: 0px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1000;
+
+}
+header a{
+    text-decoration: none;
+}
+
+header .logo{
+    font-weight: bolder;
+    font-size: 25px;
+    color: #ff136f;
+}
+
+header .navbar ul{
+    list-style-type: none;
+}
+
+header .navbar ul li{
+    position: relative;
+    float: left;
+
+}
+
+header .navbar ul li a{
+    font-size: 15px;
+    padding: 20px;
+    color: #333;
+    display: block;
+}
+
+
+
+header .navbar ul li ul{
+    position: absolute;
+    left: 0;
+    width: 200px;
+    background-color: #fff;
+    display: none;
+}
+
+header .navbar ul li ul li{
+    width: 100%;
+    border-top: 1px solid rgba(0, 0, 0, .1);
+}
+
+header .navbar ul li ul li ul{
+    left: 200px;
+    top: 0;
+}
+
+header .navbar ul li:focus-within > ul,
+header .navbar ul li:hover > ul{
+    display: initial;
+}
+
+#menu-bar{
+    display: none;
+}
+
+header label{
+    font-size: 20px;
+    color:#333 ;
+    cursor: pointer;
+    display: none;
+}
+.toggle-icon {
+    float: right;
+    font-weight: bold;
+    margin-left: 5px;
+    transition: transform 0.3s ease;
+}
+.menu-icon {
+    float: right;
+    margin-left: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Create underline (hidden at first) */
+header .navbar ul li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px; /* distance under the text */
+  width: 0;
+  height: 2px;
+  background: red; /* underline color */
+  transition: width 0.3s ease;
+}
+
+/* Expand underline on hover */
+header .navbar ul li a:hover::after {
+  width: 100%;
+}
+/* hide both icons by default */
+.hamburger,
+.close {
+  display: none;
+  font-size: 26px;
+  cursor: pointer;
+}
+.menu-icon::before {
+    content: "+";
+    font-size: 18px;
+}
+/* .menu-icon.open::before {
+    content: "–";
+} */
+header .navbar ul li:focus-within > ul,
+header .navbar ul li:hover > ul{
+    display: initial;
+}
+
+
+@media (min-width: 992px) {
+  header .navbar ul li:hover > ul,
+  header .navbar ul li:focus-within > ul {
+    display: initial;
+  }
+}
+@media(max-width:991px){
+      .menu-icon {
+        cursor: pointer;
+        margin-left: 6px;
+        color:black;
+      }
+      /* Default icon (+) */
+      .menu-icon::before {
+        content: "+";
+        font-size: 18px;
+      }
+      /* When open, show minus */
+      .menu-icon.open::before {
+        content: "–";
+        font-size: 18px;
+      }
+      /* Submenus hidden */
+      nav ul li ul {
+        max-height: 0;
+        overflow: hidden;
+        
+        transition: max-height 0.3s ease;
+      }
+      nav ul li ul li a {
+        padding-left: 30px;
+        
+      }
+      /* Show when open */
+      nav ul li ul.open {
+        max-height: 500px;
+      }
+    }
+
+/* show hamburger only on mobile */
+@media(max-width:991px) {
+  .hamburger {
+    display: block;
+  }
+
+  /* when menu is open (checkbox checked) */
+  #menu-bar:checked ~ .hamburger {
+    display: none; /* hide hamburger */
+  }
+  #menu-bar:checked ~ .close {
+    display: block; /* show close icon */
+  }
+}
+
+/* === Desktop view (>=992px) === */
+@media(min-width:992px){
+    .menu-icon::before {
+        content: url("data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M5.70711 9.71069C5.31658 10.1012 5.31658 10.7344 5.70711 11.1249L10.5993 16.0123C11.3805 16.7927 12.6463 16.7924 13.4271 16.0117L18.3174 11.1213C18.708 10.7308 18.708 10.0976 18.3174 9.70708C17.9269 9.31655 17.2937 9.31655 16.9032 9.70708L12.7176 13.8927C12.3271 14.2833 11.6939 14.2832 11.3034 13.8927L7.12132 9.71069C6.7308 9.32016 6.09763 9.32016 5.70711 9.71069Z' fill='%230F0F0F'></path></svg>");
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+    }
+}
+
+@media(max-width:991px){
+    .menu-icon::before {
+        content: "+";
+        font-size: 18px;
+    }
+    .menu-icon.open::before {
+        content: "–"; /* change to minus when open */
+    }
+
+    header .navbar ul li ul {
+        display: none;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+    }
+    header .navbar ul li ul.open {
+        display: block;
+        max-height: 500px; /* expand smoothly */
+    }
+}
+
+@media(max-width:991px){
+    header{
+        padding: 20px;
+    }
+    header label{
+        display: initial;
+    }
+    header .navbar{
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #fff;
+        border-top: 1px solid rgba(0, 0, 0, .1);
+        display: none;
+        max-height: 80vh;   /* keep menu within screen */
+        overflow-y: auto;   /* enable vertical scrolling */
+    }
+    header .navbar ul li{
+        width: 100%;
+    }
+    header .navbar ul li ul{
+        position: relative;
+        width: 100%;
+    }
+    header .navbar ul li ul li{
+        background: #eee;
+    }
+    header .navbar ul li ul li ul{
+        width: 100%;
+        left: 0;
+    }
+    #menu-bar:checked ~ .navbar{
+        display:initial ;
+    }
+}
+
+
+/* ===== Cards/Grid ===== */
+.container {
+  width: 100%;
+  padding: 20px;
+  background-color: var(--bg-color);
+  display: flex; 
+  flex-direction: column; 
+  gap: 20px; 
+  align-items: stretch;
+}
+
+.first-container {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 20px;
+  width: 100%;
+  background-color: var(--bg-color);
+}
+
+.card {
+  background-color: var(--surface-color);
+  border-radius: 8px;
+  box-shadow: 0 4px 6px var(--shadow-color);
+  overflow: hidden; 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  text-align: center;
+  padding: 10px; 
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid var(--border-color);
+}
+.card:hover { 
+  transform: translateY(-5px); 
+  box-shadow: 0 6px 12px var(--shadow-color); 
+}
+.card-img { 
+  width: 100%; 
+  height: auto; 
+  border-radius: 5px; 
+  margin-bottom: 10px; 
+}
+.card-text { 
+  font-size: 0.95rem; 
+  color: var(--text-color); 
+  margin: 8px 0; 
+  line-height: 1.4; 
+}
+
+.load-more-container {
+    padding: 2rem 0; /* top and bottom space */
+}
+
+
+
+/* ===== Responsiveness (grid) ===== */
+@media (max-width: 1200px) { 
+  .first-container { grid-template-columns: repeat(4, 1fr); } 
+}
+@media (max-width: 800px)  { 
+  .first-container { grid-template-columns: repeat(2, 1fr); } 
+}
+@media (max-width: 500px)  { 
+  .first-container { grid-template-columns: repeat(2, 1fr); } /* changed from 1fr to 2fr */
+}
+
+@media (max-width: 1024px) {
+  .dropbtn {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .dropbtn::after {
+    content: "+";
+    font-weight: bold;
+    font-size: 1.2rem;
+  }
+
+  .dropdown.open > .dropbtn::after {
+    content: "−";
+  }
+}
+
+
+/* ===== Mobile Menu (Full-screen) ===== */
+@media (max-width: 1000px) {
+  .menu-btn { display: block; }
+  nav{
+    position: fixed;
+  }
+  .close-btn {
+    display: none;
+    position: fixed; top: 14px; right: 14px;
+    z-index: 2001;
+    padding: 6px 10px; border-radius: 8px;
+    background: var(--surface-color); 
+    color: var(--text-color);
+    box-shadow: 0 2px 6px var(--shadow-color);
+}
+
+  .dropdown-content, .sub-dropdown-content {
+    position: static; 
+    box-shadow: none; 
+    min-width: 100%; 
+    display: none; 
+    border: none;
+    background: var(--surface-color);
+  }
+  .dropdown.open .dropdown-content,
+  .sub-dropdown.open .sub-dropdown-content { display: block; }
+}
+
+/* ===== Notice (uses theme) ===== */
+
+
+
+#scroll-to-top {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 10px 14px;
+  font-size: 18px;
+  border: none;
+  border-radius: 50%;
+  background: #333;
+  color: #fff;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 1000;
+}
+#scroll-to-top.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+
